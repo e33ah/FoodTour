@@ -1,7 +1,7 @@
 namespace FoodTour.Pipeline;
 
 [GitHubActions("foodtour-ci", GitHubActionsImage.WindowsLatest, On = new[] { GitHubActionsTrigger.Push, GitHubActionsTrigger.PullRequest, GitHubActionsTrigger.WorkflowDispatch },
-    InvokedTargets = new[] { nameof(BuildSolution), nameof(ExecuteUnitTests) }, AutoGenerate = false)]
+    InvokedTargets = new[] { nameof(BuildSolution), nameof(OssScan), nameof(ExecuteUnitTests) }, AutoGenerate = false)]
 [GitHubActions("foodtour-cd", GitHubActionsImage.WindowsLatest, On = new[] { GitHubActionsTrigger.WorkflowDispatch },
     InvokedTargets = new[] { nameof(BuildSolution), nameof(ExecuteUnitTests), nameof(Publish), nameof(Release) },
     ImportSecrets = new[] { nameof(FtpHost), nameof(FtpUser), nameof(FtpPassword), nameof(GoogleClientId), nameof(GoogleClientSecret), nameof(FareHarborWebhookKey) }, AutoGenerate = false)]
@@ -30,7 +30,7 @@ public partial class Build : FalloutBuild {
     AbsolutePath UiTestProjectDirectory => RootDirectory / "FoodTour.ITest.UI";
 
     public Target FoodTourCI => _ => _
-        .DependsOn(ExecuteUnitTests);
+        .DependsOn(OssScan, ExecuteUnitTests);
     public Target FoodTourCD => _ => _
         .DependsOn(Release);
 
