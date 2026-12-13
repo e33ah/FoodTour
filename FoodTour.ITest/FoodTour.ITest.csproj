@@ -8,7 +8,7 @@
   </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="Shouldly" Version="4.3.0" />
-    <PackageReference Include="xunit.v3" Version="4.0.1" />
+    <PackageReference Include="xunit.v3" Version="4.0.4" />
     <ProjectReference Include="..\FoodTour\FoodTour.csproj" />
   </ItemGroup>
 </Project>

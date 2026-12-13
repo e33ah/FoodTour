@@ -28,7 +28,8 @@ public class SmtpEmailSender(IOptions<EmailSettings> options) : IEmailSender {
                 await client.AuthenticateAsync(settings.Username, settings.Password);
             }
 
-            await client.SendAsync(msg);
+            var request = new SmtpSendRequest(msg);
+            await client.SendAsync(request);
         } catch (Exception ex) {
             throw new InvalidOperationException("Failed to send email.", ex);
         } finally {
