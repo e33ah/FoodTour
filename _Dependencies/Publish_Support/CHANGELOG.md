@@ -5,6 +5,38 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.0.0] - 2026-12-13 Krakatoa
+
+### 🔄 Changed
+
+#### Infrastructure & DevOps
+- Migrated the application, tests and build pipeline to .NET 11, with updated CI SDK settings and a pinned SDK version.
+- **Breaking:** .NET 10 is no longer supported. Build machines require the .NET 11 SDK and deployment hosts require the ASP.NET Core 11 runtime, or the .NET 11 Hosting Bundle for IIS.
+- Updated ASP.NET Core, EF Core, Serilog, MailKit, QRCoder and Fallout dependencies, including the EF Core command-line tool.
+
+#### Notifications
+- Adapted SMTP email sending to the updated MailKit API.
+
+#### Testing & Quality
+- Updated xUnit, coverage tooling and Playwright dependencies, and adapted startup-validation tests to the asynchronous .NET 11 API.
+- Updated integration-test output paths for .NET 11.
+
+#### Documentation
+- Added application screenshots and clarified the project overview, deployment requirements and local admin email-whitelist setup using user secrets.
+
+### ✅ Added
+
+#### Infrastructure & DevOps
+- Added Trivy dependency scanning to local and GitHub Actions CI pipelines, failing builds on high and critical vulnerabilities.
+
+#### Testing & Quality
+- Added pipeline launch profiles for running integration tests from the IDE.
+
+### 🐛 Fixed
+
+#### Infrastructure & DevOps
+- Fixed Trivy installation on Windows CI runners by installing unzip and upgrading the setup action to version 0.3.1.
+
 ## [1.2.2] - 2026-10-17 Vesuvius patch
 
 ### 🔄 Changed
@@ -247,6 +279,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Release workflow with automated GitHub release creation
 - `IsLocalDeployEnabled` flag for controlling auto-migrations per environment
 
+[2.0.0]: https://github.com/e33ah/FoodTour/releases/tag/v2.0.0
 [1.2.2]: https://github.com/e33ah/FoodTour/releases/tag/v1.2.2
 [1.2.1]: https://github.com/e33ah/FoodTour/releases/tag/v1.2.1
 [1.2.0]: https://github.com/e33ah/FoodTour/releases/tag/v1.2.0
