@@ -1,0 +1,12 @@
+{
+  "profiles": {
+    "FoodTour.Pipeline": {
+      "commandName": "Project",
+      "commandLineArgs": ""
+    },
+    "FoodTour.ITest": {
+      "commandName": "Project",
+      "commandLineArgs": "IntegrationTests"
+    }
+  }
+}

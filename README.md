@@ -10,8 +10,8 @@ FoodTour is a .NET MVC web app used by customers who book tasting tours through 
 
 ## Technology Stack
 
-- **Framework**: ASP.NET Core MVC (.NET 10)
-- **Language**: C# 14.0
+- **Framework**: ASP.NET Core MVC (.NET 11)
+- **Language**: C# 15.0
 - **Database**: SQL Server with Entity Framework Core
 - **Frontend**: Bootstrap 5, Razor Views
 - **Build System**: FALLOUT Build Automation
@@ -21,11 +21,13 @@ FoodTour is a .NET MVC web app used by customers who book tasting tours through 
 
 ### Prerequisites
 
-- .NET 10 SDK
+- .NET 11 SDK
 - SQL Server (LocalDB or full installation)
 - Visual Studio 2026 or VS Code
 - Fallout global tool (optional)
 - Playwright browser binaries for the UI integration test project
+
+The deployment host must have the ASP.NET Core 11 runtime installed. For IIS, install the .NET 11 Hosting Bundle.
 
 ### Database Setup
 
@@ -126,7 +128,7 @@ Browser-driven UI integration tests are located in the `FoodTour.ITest.UI` proje
 
 Install the Playwright browser binaries the first time you run the suite:
 ```
-pwsh .\FoodTour.ITest.UI\bin\Debug\net10.0\playwright.ps1 install chromium
+pwsh .\FoodTour.ITest.UI\bin\Debug\net11.0\playwright.ps1 install chromium
 ```
 
 Then run the UI integration tests with:
@@ -188,7 +190,12 @@ The whitelist is configured in `appsettings.json` under `AdminSettings:AllowedEm
 }
 ```
 
-These are not secrets and can be committed to source control.
+For local development, set the exact Google email address you will sign in with using user secrets:
+```powershell
+dotnet user-secrets set "AdminSettings:AllowedEmails:0" "<your-google-email>" --project FoodTour\FoodTour.csproj
+```
+
+Restart the application after changing the allowed email address, then sign in again.
 
 ### Google OAuth Credentials
 

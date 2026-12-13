@@ -16,7 +16,7 @@ public class UiTestArtifactPathBuilderTests {
     [Fact]
     public void GetArtifactRoot_ReturnsProjectTestResultsPath_WhenProjectFileExistsInAncestorDirectory() {
         string tempProjectRootDirectory = Path.Combine(Path.GetTempPath(), $"FoodTour.ITest.UI-{Guid.NewGuid():N}");
-        string baseDirectory = Path.Combine(tempProjectRootDirectory, "FoodTour.ITest.UI", "bin", "Debug", "net10.0");
+        string baseDirectory = Path.Combine(tempProjectRootDirectory, "FoodTour.ITest.UI", "bin", "Debug", "net11.0");
         string projectDirectory = Path.Combine(tempProjectRootDirectory, "FoodTour.ITest.UI");
         string projectFilePath = Path.Combine(projectDirectory, "FoodTour.ITest.UI.csproj");
         Directory.CreateDirectory(projectDirectory);
